@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ---- Design tokens: COMFORT Apartment ----
+   Warm ivory/cream base (matches the light, airy feel of the original
+   hotel-brochure template) with deep charcoal text and a warm gold/amber
+   accent for CTAs and highlights. Not black, not green — a neutral,
+   upscale palette that reads as "hospitality template" rather than
+   generic dark-mode SaaS. */
+@theme {
+  --color-cream: #faf6ee;       /* main background */
+  --color-cream-soft: #f2ebdd;  /* alternating section background */
+  --color-charcoal: #221f1a;    /* headings/body text */
+  --color-charcoal-soft: #57534a; /* secondary text */
+  --color-gold: #b3823f;        /* accent: CTAs, active states, highlights */
+  --color-gold-soft: #d9b877;
+  --color-line: #e4dbc8;        /* hairline borders */
+  --color-ink: #1c1a16;         /* dark surfaces: footer, stat band */
+
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-body: "Jost", "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+}
